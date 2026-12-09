@@ -1,0 +1,51 @@
+# 생활비 절감 허브 (curated-deals-hub)
+
+1인 가구가 **매달 반복해서 사는 물건**을 '단가'로 비교하도록 만든 정적 웹사이트입니다.
+가격을 박아 두는 대신, 품목별 구매 체크포인트와 **직접 계산하는 도구**(단가 계산기·고정비 점검표)를 제공합니다.
+
+- 라이브: https://saebyeok4am.github.io/curated-deals-hub/
+- 외부 라이브러리 0개 — 프레임워크·폰트 CDN·분석 스크립트 없음. 모든 파일이 사이트 안에 있습니다.
+- 회원가입·서버·DB 없음 — 입력값은 이용자 브라우저(localStorage)에만 저장됩니다.
+- 라이트·다크 모드, 모바일 320px까지 반응형, SEO 메타·구조화 데이터(JSON-LD) 포함.
+- 제휴(어필리에이트) 링크 **슬롯**이 들어 있어, 링크만 넣으면 수익화 테스트를 시작할 수 있습니다.
+
+## 파일 구조
+
+```
+index.html                    메인(히어로·품목 12개·계산기·체크리스트·고정비·FAQ)
+article-per-unit-price.html   글 「단가 계산법」
+privacy.html                  개인정보 처리방침
+404.html                      오류 페이지(자체 CSS 내장)
+robots.txt · sitemap.xml · site.webmanifest
+assets/css/style.css          디자인 시스템
+assets/js/config.js           사이트 이름·주소·제휴 링크 설정
+assets/js/data.js             품목 12개·체크리스트·FAQ 내용
+assets/js/app.js              테마·필터·계산기·저장·렌더링
+assets/img/                   OG 커버, 앱 아이콘, favicon
+```
+
+## 로컬에서 보기
+
+빌드 과정이 없습니다. 이 폴더에서 정적 서버만 띄우면 됩니다.
+
+```bash
+python3 -m http.server 8000
+# http://localhost:8000
+```
+
+## 배포
+
+GitHub Pages(`main` 브랜치 `/ (root)`)로 배포되어 있습니다.
+Settings → Pages 에서 Source를 `Deploy from a branch` / `main` / `/ (root)` 로 두면 1~2분 뒤 반영됩니다.
+저장소 이름이나 도메인이 바뀌면 `assets/js/config.js`의 `baseUrl`, 각 페이지의 `canonical`·`og:url`, `sitemap.xml`, `robots.txt` 주소를 함께 바꿔야 합니다.
+
+## 수익화 (제휴 링크)
+
+`assets/js/config.js`의 `AFFILIATE.enabled`를 `true`로 바꾸고 카드 id별 링크를 넣으면,
+링크가 있는 카드에만 "판매처에서 보기" 버튼이 생깁니다.
+경제적 대가를 받는 링크에는 공정위 심사지침상 대가성 표시가 필요하므로 `disclosure` 문구를 지우지 마세요.
+
+## 라이선스
+
+- 코드: MIT
+- 이미지(OG 커버·아이콘): 이 프로젝트에서 직접 생성

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>생활비 절감 허브 — 1인 가구 단가 비교 계산기·꿀템 큐레이션</title>
+<meta name="description" content="1인 가구 생활비를 ‘단가’로 비교하는 무료 도구. 화장지·세제·계란·사료 등 12개 품목의 구매 체크포인트, 단가 계산기, 월 고정비 점검표, 절약 체크리스트를 제공합니다.">
+<meta name="keywords" content="생활비 절감, 단가 계산기, 1인 가구 장보기, 가성비, 최저가 비교, 고정비 점검, 절약 체크리스트">
+<meta name="author" content="새벽네시">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://saebyeok4am.github.io/curated-deals-hub/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활비 절감 허브">
+<meta property="og:title" content="생활비 절감 허브 — 단가로 비교하면 10%는 보입니다">
+<meta property="og:description" content="화장지 30롤 27,900원과 24롤 21,900원, 어느 쪽이 쌀까요? 단가 계산기로 3초에 확인하고, 품목별 구매 체크포인트와 월 고정비 점검표까지 한 화면에서.">
+<meta property="og:url" content="https://saebyeok4am.github.io/curated-deals-hub/">
+<meta property="og:image" content="https://saebyeok4am.github.io/curated-deals-hub/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="생활비 절감 허브 — 단가 비교 계산기 화면">
+<meta property="og:locale" content="ko_KR">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="생활비 절감 허브 — 단가로 비교하면 10%는 보입니다">
+<meta name="twitter:description" content="1인 가구 생활비를 단가로 비교하는 무료 계산기와 품목별 구매 체크포인트.">
+<meta name="twitter:image" content="https://saebyeok4am.github.io/curated-deals-hub/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1012" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/js/data.js" as="script">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://saebyeok4am.github.io/curated-deals-hub/#website",
+      "url": "https://saebyeok4am.github.io/curated-deals-hub/",
+      "name": "생활비 절감 허브",
+      "description": "1인 가구 생활비를 단가로 비교하는 무료 도구 사이트. 단가 계산기, 품목별 구매 체크포인트, 월 고정비 점검표, 절약 체크리스트.",
+      "inLanguage": "ko-KR",
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활비 절감 허브",
+        "url": "https://saebyeok4am.github.io/curated-deals-hub/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://saebyeok4am.github.io/curated-deals-hub/#webpage",
+      "url": "https://saebyeok4am.github.io/curated-deals-hub/",
+      "name": "생활비 절감 허브 — 1인 가구 단가 비교 계산기·꿀템 큐레이션",
+      "isPartOf": { "@id": "https://saebyeok4am.github.io/curated-deals-hub/#website" },
+      "inLanguage": "ko-KR",
+      "dateModified": "2026-12-09",
+      "about": { "@type": "Thing", "name": "생활비 절감과 단가 비교" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://saebyeok4am.github.io/curated-deals-hub/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "이 사이트는 어떤 곳인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "1인 가구가 매달 반복해서 사는 물건을 '단가'로 비교하도록 만든 도구 사이트입니다. 품목별로 무엇을 확인해야 하는지 정리했고, 두 상품의 단가를 바로 계산하는 계산기와 고정비 점검표를 무료로 쓸 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "가격이 표시되지 않는 이유는 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "온라인 가격은 하루에도 바뀌고, 오래된 가격을 그대로 두면 오히려 손해를 봅니다. 그래서 이 사이트는 가격을 박아 두지 않고, 각 품목의 '최저가 검색' 링크로 판매처에서 직접 확인하도록 했습니다. 비교는 계산기에 실제 가격을 넣어 단가로 하시면 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "제휴 링크가 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "있을 수 있습니다. 링크를 통해 구매가 이루어지면 사이트 운영자가 판매처에서 일정액의 수수료를 받지만, 구매자가 내는 금액은 같습니다. 제휴 링크가 붙은 상품에는 대가성 문구를 함께 표시합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 금액이 어디로 가나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "어디로도 가지 않습니다. 계산기와 체크리스트에 입력한 값은 서버가 아니라 이용자 브라우저(localStorage)에만 저장되고, 사이트는 그 값을 전송하지 않습니다. 브라우저 기록을 지우면 함께 사라집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "단가는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "가격을 용량으로 나누면 됩니다. 30,000원짜리 30롤은 1롤당 1,000원이고, 12,900원짜리 1.8kg은 100g당 약 717원입니다. 단위가 다르면 먼저 같은 단위로 바꿔야 하며, 계산기가 이 변환을 자동으로 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "휴대폰에서도 쓸 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 화면 폭 320px까지 확인했고, 계산기·체크리스트·필터 모두 휴대폰에서 같은 방식으로 동작합니다. 홈 화면에 추가하면 앱처럼 열립니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="생활비 절감 허브 홈">
+      <span class="brand-mark" aria-hidden="true">생</span>
+      <span>생활비 절감 허브<small>단가로 비교하는 1인 가구 생활</small></span>
+    </a>
+
+    <nav class="nav" id="primary-nav" aria-label="주요 메뉴">
+      <a href="#calc">단가 계산기</a>
+      <a href="#items">꿀템 큐레이션</a>
+      <a href="#habit">체크리스트</a>
+      <a href="#fixed">고정비 점검</a>
+      <a href="article-per-unit-price.html">단가 계산법</a>
+    </nav>
+
+    <div class="header-tools">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="다크 모드로 바꾸기">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>가격은 판매처에서 · 비교는 단가로</p>
+        <h1 id="hero-title">같은 돈으로<br> <em>10% 더</em> 사는 방법</h1>
+        <p class="lead">화장지 30롤 27,900원과 24롤 21,900원, 어느 쪽이 쌀까요? 총액이 큰 쪽이 비싼 게 아닙니다. 품목별로 무엇을 확인해야 하는지 정리하고, 두 상품의 단가를 바로 계산해 드립니다.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#calc">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2M16 16h.01"/></svg>
+            단가 계산기 열기
+          </a>
+          <a class="btn btn-ghost" href="#items">품목 12개 보기</a>
+        </div>
+        <div class="hero-facts">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>외부 라이브러리·폰트 CDN <b>0개</b></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8h9a4 4 0 0 1 0 8H5"/></svg>입력값은 <b>내 브라우저에만</b></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>회원가입 <b>없음</b></span>
+        </div>
+      </div>
+
+      <aside class="preview" aria-label="단가 비교 예시">
+        <div class="preview-head">
+          <h3>화장지, 어느 쪽이 쌀까?</h3>
+          <span class="tag">예시</span>
+        </div>
+        <div class="preview-row">
+          <span class="name">3겹 30롤 · 27,900원</span>
+          <span class="price">930원<small>1롤당</small></span>
+        </div>
+        <div class="preview-row best">
+          <span class="name">3겹 24롤 · 21,900원</span>
+          <span class="price">913원<small>1롤당</small></span>
+        </div>
+        <div class="preview-row">
+          <span class="name">차이</span>
+          <span class="price"><span class="badge-save">24롤이 1.9% 저렴</span></span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 꿀템 큐레이션 ================= -->
+  <section class="section" id="items" aria-labelledby="items-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Curation · 12 items</p>
+        <h2 id="items-title">매달 사는 것만 모았습니다</h2>
+        <p>한 번 사면 2~6개월 쓰는 품목입니다. 각 카드에 <strong>무엇을 보고 사야 하는지</strong>와 <strong>실전 팁</strong>을 붙였습니다. 가격은 카드에서 판매처로 바로 넘어가 확인하세요.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="품목 분류 필터">
+          <button class="chip" type="button" data-cat="all" aria-pressed="true">전체</button>
+          <button class="chip" type="button" data-cat="household" aria-pressed="false">생활용품</button>
+          <button class="chip" type="button" data-cat="kitchen" aria-pressed="false">주방·세탁</button>
+          <button class="chip" type="button" data-cat="food" aria-pressed="false">식료품</button>
+          <button class="chip" type="button" data-cat="pet" aria-pressed="false">반려동물</button>
+          <button class="chip" type="button" data-cat="power" aria-pressed="false">전기·절전</button>
+        </div>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr-only" for="card-search">품목 검색</label>
+          <input id="card-search" type="search" placeholder="품목 검색 (예: 모래, 세제)" autocomplete="off">
+        </div>
+      </div>
+
+      <p class="result-count" id="result-count" aria-live="polite">품목 <b>12</b>개</p>
+      <div class="cards" id="cards"><noscript><p class="empty">품목 카드를 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript></div>
+    </div>
+  </section>
+
+  <!-- ================= 단가 계산기 ================= -->
+  <section class="section section-alt" id="calc" aria-labelledby="calc-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Calculator</p>
+        <h2 id="calc-title">두 상품, 3초 만에 비교</h2>
+        <p>가격과 용량만 넣으면 <strong>100g당·100mL당·개당</strong> 가격으로 바꿔 더 싼 쪽을 알려 드립니다. g·kg, mL·L는 자동으로 단위를 맞춥니다.</p>
+      </div>
+
+      <div class="calc" id="calc-app">
+        <div class="calc-grid">
+          <div class="calc-col">
+            <h3><span aria-hidden="true">A</span>상품 A</h3>
+            <div class="field">
+              <label for="a-name">상품 이름 (선택)</label>
+              <input class="input" id="a-name" type="text" placeholder="예: 화장지 30롤" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="a-price">가격 (원)</label>
+              <input class="input" id="a-price" type="text" inputmode="numeric" placeholder="27,900" value="27,900" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="a-amount">용량 / 수량</label>
+              <div class="input-row">
+                <input class="input grow" id="a-amount" type="text" inputmode="decimal" placeholder="30" value="30" autocomplete="off">
+                <select class="input num" id="a-unit" aria-label="상품 A 용량 단위">
+                  <option value="roll">롤</option>
+                  <option value="ea">개</option>
+                  <option value="g">g</option>
+                  <option value="kg">kg</option>
+                  <option value="ml">mL</option>
+                  <option value="L">L</option>
+                  <option value="mae">매</option>
+                  <option value="m">m</option>
+                </select>
+              </div>
+            </div>
+            <div class="unit-price" id="a-unitprice" aria-live="polite">
+              <span class="val">—</span><span class="unit">/ 롤</span>
+            </div>
+          </div>
+
+          <div class="calc-col">
+            <h3><span aria-hidden="true">B</span>상품 B</h3>
+            <div class="field">
+              <label for="b-name">상품 이름 (선택)</label>
+              <input class="input" id="b-name" type="text" placeholder="예: 화장지 24롤" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="b-price">가격 (원)</label>
+              <input class="input" id="b-price" type="text" inputmode="numeric" placeholder="21,900" value="21,900" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="b-amount">용량 / 수량</label>
+              <div class="input-row">
+                <input class="input grow" id="b-amount" type="text" inputmode="decimal" placeholder="24" value="24" autocomplete="off">
+                <select class="input num" id="b-unit" aria-label="상품 B 용량 단위">
+                  <option value="roll">롤</option>
+                  <option value="ea">개</option>
+                  <option value="g">g</option>
+                  <option value="kg">kg</option>
+                  <option value="ml">mL</option>
+                  <option value="L">L</option>
+                  <option value="mae">매</option>
+                  <option value="m">m</option>
+                </select>
+              </div>
+            </div>
+            <div class="unit-price" id="b-unitprice" aria-live="polite">
+              <span class="val">—</span><span class="unit">/ 롤</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict" id="verdict" role="status">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8h9a4 4 0 0 1 0 8H5"/></svg>
+          </span>
+          <span class="msg">양쪽의 <strong>가격</strong>과 <strong>용량</strong>을 입력하면 더 싼 쪽을 알려 드립니다.</span>
+          <span class="diff" aria-live="polite"></span>
+        </div>
+        <p class="calc-note"><strong>예시 값이 채워져 있습니다.</strong> 지우고 내 상품을 넣으면 바로 비교됩니다. 계산 결과는 참고용이며, 실제 결제 금액은 배송비·쿠폰·카드 할인에 따라 달라지므로 <strong>배송비 포함 총액</strong>으로 한 번 더 비교하세요. 입력한 값은 저장되지 않고 화면을 닫으면 사라집니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 습관 + 고정비 ================= -->
+  <section class="section" id="habit" aria-labelledby="habit-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Checklist &amp; Fixed cost</p>
+        <h2 id="habit-title">줄이는 건 두 가지뿐입니다</h2>
+        <p>사는 값(단가)과 나가는 값(고정비). 체크는 이 브라우저에 저장되니 내일 다시 열어도 그대로입니다.</p>
+      </div>
+
+      <div class="two-col">
+        <section class="panel" aria-labelledby="check-title">
+          <div class="panel-head">
+            <div>
+              <h3 id="check-title">이번 달 절약 체크리스트</h3>
+              <p>한 항목이라도 하면 그 달은 이득입니다.</p>
+            </div>
+            <span class="count" id="check-count">0/12</span>
+          </div>
+          <div class="progress" role="progressbar" aria-labelledby="check-title" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="check-progressbar">
+            <i id="check-progress"></i>
+          </div>
+          <div class="check-list" id="checklist"></div>
+          <p style="margin-top:14px"><button type="button" class="preset" id="check-reset">체크 모두 지우기</button></p>
+        </section>
+
+        <section class="panel" id="fixed" aria-labelledby="fixed-title">
+          <div class="panel-head">
+            <div>
+              <h3 id="fixed-title">월 고정비 점검표</h3>
+              <p>매달 자동으로 나가는 돈부터 보이게 하세요.</p>
+            </div>
+          </div>
+
+          <div class="cost-rows" id="cost-rows"></div>
+          <div class="presets" role="group" aria-label="자주 쓰는 항목 빠른 추가">
+            <button type="button" class="preset" data-name="구독(OTT·음악)">구독</button>
+            <button type="button" class="preset" data-name="통신비">통신비</button>
+            <button type="button" class="preset" data-name="관리비">관리비</button>
+            <button type="button" class="preset" data-name="보험">보험</button>
+            <button type="button" class="preset" data-name="교통">교통</button>
+            <button type="button" class="preset" data-name="식비">식비</button>
+            <button type="button" class="preset" data-name="반려동물">반려동물</button>
+            <button type="button" class="preset" data-name="약값·병원">약값·병원</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm btn-block" id="cost-add">+ 항목 추가</button>
+
+          <div class="cost-total" style="margin-top:14px">
+            <span class="label">한 달 고정비 합계</span>
+            <span class="amount"><span id="cost-total">0</span><small>원</small></span>
+          </div>
+          <p class="cost-hint" id="cost-hint">항목과 금액을 넣으면 합계가 나옵니다. 구독·통신비부터 채워 보세요.</p>
+
+          <div class="cost-tips">
+            <h4>줄이는 순서</h4>
+            <ol>
+              <li>1년에 한 번도 안 쓴 구독부터 해지한다</li>
+              <li>통신비 약정·결합 할인을 확인한다</li>
+              <li>관리비에서 안 쓰는 옵션(케이블·인터넷전화)을 뺀다</li>
+            </ol>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section section-alt" id="faq-sec" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">자주 묻는 것</h2>
+      </div>
+      <div class="faq" id="faq"></div>
+
+      <div class="article-cta" style="margin-top:34px">
+        <div>
+          <h3>단가 계산, 글로 한 번 더 정리했습니다</h3>
+          <p>1롤당·100g당·100mL당 계산 공식과 흔한 실수 5가지.</p>
+        </div>
+        <a class="btn btn-ghost" href="article-per-unit-price.html">계산법 읽기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="disclosure" id="affiliate-disclosure">
+      <strong>제휴(대가성) 고지</strong> — 이 사이트의 일부 링크는 제휴 링크입니다. 링크를 통해 구매가 이루어지면 사이트 운영자는 판매처로부터 일정액의 수수료를 받을 수 있으며, 구매자가 지불하는 금액은 달라지지 않습니다.
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./" style="margin:0">
+          <span class="brand-mark" aria-hidden="true">생</span>
+          <span>생활비 절감 허브<small>단가로 비교하는 1인 가구 생활</small></span>
+        </a>
+        <p>가격을 단정하지 않습니다. 대신 <strong>무엇을 보고 사야 하는지</strong>와 <strong>직접 계산하는 도구</strong>를 드립니다. 회원가입·앱 설치·개인정보 입력 없이 쓰는 무료 사이트입니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>바로 가기</h4>
+        <a href="#calc">단가 계산기</a>
+        <a href="#items">꿀템 큐레이션</a>
+        <a href="#habit">절약 체크리스트</a>
+        <a href="#fixed">고정비 점검표</a>
+      </div>
+      <div class="footer-col">
+        <h4>안내</h4>
+        <a href="article-per-unit-price.html">단가 계산법</a>
+        <a href="privacy.html">개인정보 처리방침</a>
+        <button type="button" class="preset" id="copy-link" style="margin-top:6px">이 페이지 링크 복사</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 생활비 절감 허브 · 만든 사람 새벽네시</span>
+      <span>최종 점검 2026-12-09 · 가격 정보는 판매처에서 확인하세요</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
