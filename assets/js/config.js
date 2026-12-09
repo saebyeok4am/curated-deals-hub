@@ -13,7 +13,7 @@ window.SITE_CONFIG = {
   SITE: {
     name: "생활비 절감 허브",
     shortName: "생활비 허브",
-    tagline: "1인 가구 생활비, 단가로 비교하고 줄이는 곳",
+    tagline: "생활비, 단가로 비교하고 줄이는 곳",
     baseUrl: "https://saebyeok4am.github.io/curated-deals-hub/",
     author: "새벽네시",
     updated: "2026-12-09"

@@ -6,7 +6,7 @@
   "use strict";
 
   var CFG = window.SITE_CONFIG || { SITE: {}, AFFILIATE: {} };
-  var D = window.DATA || { categories: [], items: [], checklist: [], faq: [], fixedCostPresets: [] };
+  var D = window.DATA || { categories: [], items: [], checklist: [], faq: [], fixedCostPresets: [], examples: [] };
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var nf = new Intl.NumberFormat("ko-KR");
@@ -294,6 +294,55 @@
     }
   }
 
+  function exampleById(id) {
+    var list = D.examples || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === id) return list[i];
+    }
+    return null;
+  }
+
+  function fillSide(prefix, data) {
+    if (!data) return;
+    var nameEl = $("#" + prefix + "-name");
+    var priceEl = $("#" + prefix + "-price");
+    var amountEl = $("#" + prefix + "-amount");
+    var unitEl = $("#" + prefix + "-unit");
+    if (nameEl) nameEl.value = data.name || "";
+    if (priceEl) priceEl.value = data.price || "";
+    if (amountEl) amountEl.value = data.amount || "";
+    if (unitEl) unitEl.value = data.unit || "ea";
+  }
+
+  function showCalcSource(text) {
+    var src = $("#calc-source");
+    if (!src) return;
+    src.textContent = text || "";
+    src.hidden = !text;
+  }
+
+  function applyExample(id) {
+    var ex = exampleById(id);
+    if (!ex) return;
+    fillSide("a", ex.a);
+    fillSide("b", ex.b);
+    updateCalc();
+    showCalcSource("불러온 예시 — " + (ex.source || ""));
+    var calc = $("#calc");
+    if (calc && calc.scrollIntoView) calc.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function clearCalc() {
+    ["a", "b"].forEach(function (p) {
+      ["name", "price", "amount"].forEach(function (f) {
+        var el = $("#" + p + "-" + f);
+        if (el) el.value = "";
+      });
+    });
+    updateCalc();
+    showCalcSource("");
+  }
+
   function initCalc() {
     var calc = $("#calc-app");
     if (!calc) return;
@@ -314,6 +363,15 @@
         });
       }
     });
+    $$("[data-example]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyExample(btn.getAttribute("data-example"));
+      });
+    });
+
+    var clearBtn = $("#calc-clear");
+    if (clearBtn) clearBtn.addEventListener("click", clearCalc);
+
     updateCalc();
   }
 

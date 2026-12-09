@@ -301,6 +301,27 @@ button { cursor: pointer; }
 .hero-facts span { display: inline-flex; align-items: center; gap: 7px; }
 .hero-facts svg { width: 15px; height: 15px; color: var(--brand); flex: none; }
 
+/* 품목 예시 버튼 (히어로·계산기 공통) */
+.hero-examples {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-top: 20px;
+}
+.hero-examples-label {
+  font-size: 12.5px; font-weight: 700; color: var(--muted);
+  margin-right: 2px;
+}
+.example-btn {
+  font: inherit; font-size: 13.5px; font-weight: 700;
+  color: var(--ink-2); background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  padding: 8px 14px; cursor: pointer;
+  transition: color .16s var(--ease), border-color .16s var(--ease), background .16s var(--ease);
+}
+.example-btn:hover, .example-btn:focus-visible {
+  color: var(--brand); border-color: var(--brand); background: var(--brand-soft);
+}
+
 /* 미리보기 카드 */
 .preview {
   background: var(--surface);
@@ -348,6 +369,10 @@ button { cursor: pointer; }
   padding: 12px 14px;
 }
 .preview-row.best .name { color: var(--brand); }
+.preview-source {
+  margin-top: 12px;
+  font-size: 11.5px; line-height: 1.55; color: var(--muted);
+}
 .badge-save {
   display: inline-flex; align-items: center; gap: 5px;
   background: var(--accent-soft); color: var(--amber);
@@ -566,6 +591,26 @@ button { cursor: pointer; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+.calc-examples {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 18px 24px 0;
+}
+.calc-source {
+  margin: 12px 24px 0;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: 12px; line-height: 1.6; color: var(--ink-2);
+}
+.calc-source[hidden] { display: none; }
+.example-clear {
+  margin-left: auto;
+  font: inherit; font-size: 12px; font-weight: 600;
+  color: var(--muted); background: transparent; border: 0;
+  text-decoration: underline; cursor: pointer;
+}
+.example-clear:hover { color: var(--brand); }
 .calc-col { padding: 24px; }
 .calc-col + .calc-col { border-left: 1px solid var(--line); }
 .calc-col h3 {
@@ -1021,6 +1066,7 @@ select.input { appearance: none; background-image: none; padding-right: 10px; }
   .hero { padding: 40px 0 32px; }
   .calc-grid { grid-template-columns: 1fr; }
   .calc-col + .calc-col { border-left: 0; border-top: 1px solid var(--line); }
+  .example-clear { margin-left: 0; }
   .two-col { grid-template-columns: 1fr; }
   .toolbar { gap: 10px; }
   .search-box { margin-left: 0; max-width: none; flex-basis: 100%; }
