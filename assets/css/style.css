@@ -973,7 +973,7 @@ select.input { appearance: none; background-image: none; padding-right: 10px; }
   padding: 10px 8px; text-align: left;
   font-variant-numeric: tabular-nums;
 }
-.article th { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.article th { font-size: 12.5px; color: var(--muted); letter-spacing: .04em; }
 .breadcrumb { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
 .breadcrumb a { color: var(--muted); text-decoration: none; }
 .breadcrumb a:hover { color: var(--brand); }
@@ -985,6 +985,7 @@ select.input { appearance: none; background-image: none; padding-right: 10px; }
   margin: 8px 0 20px;
 }
 .article .table-scroll table { margin: 0; }
+.article .table-note { font-size: 12.5px; color: var(--muted); margin: -8px 0 20px; }
 
 /* 글 안의 번호 목록 */
 .article ol.steps { counter-reset: s; display: grid; gap: 10px; margin: 0 0 16px; }
