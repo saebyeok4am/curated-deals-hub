@@ -12,8 +12,11 @@
 ## 파일 구조
 
 ```
-index.html                    메인(히어로·품목 12개·계산기·체크리스트·고정비·FAQ)
-article-per-unit-price.html   글 「단가 계산법」
+index.html                    메인(히어로·품목 12개·계산기·체크리스트·고정비·가이드·FAQ)
+article-per-unit-price.html   글 ①「단가 계산법」
+article-toilet-paper.html     글 ②「화장지 30롤 vs 24롤」
+article-cat-litter.html       글 ③「고양이 모래 20kg vs 소포장」
+article-detergent-refill.html 글 ④「세제 리필 vs 본품」
 privacy.html                  개인정보 처리방침
 404.html                      오류 페이지(자체 CSS 내장)
 robots.txt · sitemap.xml · site.webmanifest
