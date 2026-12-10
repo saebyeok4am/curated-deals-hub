@@ -24,6 +24,67 @@
     }
   };
 
+  /* ------------------------------------------------------- UTM(유입 경로) */
+  /* 블로그·SNS에서 ?utm_source=… 로 들어온 값을 이 탭(sessionStorage)에만
+     기억했다가, 사이트 밖으로 나가는 링크에 그대로 붙여 줍니다.
+     서버로 보내지 않고, 탭을 닫으면 사라집니다. */
+  var utm = (function () {
+    var KEY = "ldh.utm";
+    var cfg = CFG.UTM || {};
+    var KEYS = (cfg.keys && cfg.keys.length) ? cfg.keys :
+      ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+    var map = {};
+
+    function load() {
+      try {
+        var raw = sessionStorage.getItem(KEY);
+        var parsed = raw ? JSON.parse(raw) : {};
+        map = (parsed && typeof parsed === "object") ? parsed : {};
+      } catch (e) { map = {}; }
+    }
+
+    function capture() {
+      load();
+      var changed = false;
+      try {
+        var q = new URLSearchParams(window.location.search);
+        KEYS.forEach(function (k) {
+          var v = q.get(k);
+          if (v) { map[k] = String(v).slice(0, 120); changed = true; }
+        });
+        if (changed) sessionStorage.setItem(KEY, JSON.stringify(map));
+      } catch (e) { /* 구형 브라우저·사생활 모드 */ }
+      return map;
+    }
+
+    function apply(url) {
+      if (cfg.enabled === false || !url) return url;
+      var out = url;
+      KEYS.forEach(function (k) {
+        if (!map[k]) return;
+        if (out.indexOf(k + "=") !== -1) return;   // 이미 붙어 있으면 그대로
+        out += (out.indexOf("?") === -1 ? "?" : "&") + k + "=" + encodeURIComponent(map[k]);
+      });
+      return out;
+    }
+
+    return { capture: capture, apply: apply, all: function () { return map; } };
+  })();
+
+  /* ---------------------------------------------------- 방문 통계(선택) */
+  /* config.js의 CLOUDFLARE_BEACON_TOKEN이 채워졌을 때만 스크립트를 넣습니다.
+     토큰이 비어 있으면 아무것도 넣지 않습니다 — 빈·가짜 스크립트 금지. */
+  function initAnalytics() {
+    var A = CFG.ANALYTICS || {};
+    var token = String(A.CLOUDFLARE_BEACON_TOKEN || "").trim();
+    if (!token || !/^[A-Za-z0-9_-]{16,64}$/.test(token)) return;
+    var s = document.createElement("script");
+    s.defer = true;
+    s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    s.setAttribute("data-cf-beacon", JSON.stringify({ token: token }));
+    document.head.appendChild(s);
+  }
+
   /* ---------------------------------------------------------------- 테마 */
   function initTheme() {
     var saved = store.get("ldh.theme", null);
@@ -97,14 +158,14 @@
 
   function searchUrl(kind, q) {
     var query = encodeURIComponent(q);
-    if (kind === "coupang") return "https://www.coupang.com/np/search?q=" + query;
-    return "https://search.shopping.naver.com/search/all?query=" + query;
+    if (kind === "coupang") return utm.apply("https://www.coupang.com/np/search?q=" + query);
+    return utm.apply("https://search.shopping.naver.com/search/all?query=" + query);
   }
 
   function affiliateLink(id) {
     var A = CFG.AFFILIATE || {};
     if (!A.enabled || !A.links) return "";
-    return A.links[id] || "";
+    return A.links[id] ? utm.apply(A.links[id]) : "";
   }
 
   function esc(str) {
@@ -328,6 +389,7 @@
     fillSide("b", ex.b);
     updateCalc();
     showCalcSource("불러온 예시 — " + (ex.source || ""));
+    saveCalc(ex.source || "");
     var calc = $("#calc");
     if (calc && calc.scrollIntoView) calc.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -341,18 +403,66 @@
     });
     updateCalc();
     showCalcSource("");
+    saveCalc("");
+    var badge = $("#calc-restored");
+    if (badge) badge.hidden = true;
+  }
+
+  /* 계산기 입력값 자동 저장 — 서버가 아니라 이 브라우저(localStorage)에만.
+     휴대폰에서 다시 열어도 지난번 가격·용량이 그대로 남아 있습니다. */
+  var CALC_KEY = "ldh.calc";
+  var CALC_SIDES = ["a", "b"];
+  var CALC_FIELDS = ["name", "price", "amount", "unit"];
+
+  function calcSnapshot() {
+    var out = {};
+    CALC_SIDES.forEach(function (p) {
+      CALC_FIELDS.forEach(function (f) {
+        var el = $("#" + p + "-" + f);
+        out[p + "-" + f] = el ? String(el.value) : "";
+      });
+    });
+    return out;
+  }
+
+  function saveCalc(source) {
+    store.set(CALC_KEY, { v: calcSnapshot(), src: source || "", at: Date.now() });
+  }
+
+  function restoreCalc() {
+    var saved = store.get(CALC_KEY, null);
+    if (!saved || !saved.v || typeof saved.v !== "object") return false;
+    var hasNumber = false;
+    CALC_SIDES.forEach(function (p) {
+      CALC_FIELDS.forEach(function (f) {
+        var el = $("#" + p + "-" + f);
+        var v = saved.v[p + "-" + f];
+        if (!el || typeof v !== "string" || v === "") return;
+        el.value = v;
+        if (f === "price" || f === "amount") hasNumber = true;
+      });
+    });
+    if (!hasNumber) return false;
+    if (saved.src) showCalcSource("지난번 불러온 예시 — " + saved.src);
+    return true;
   }
 
   function initCalc() {
     var calc = $("#calc-app");
     if (!calc) return;
-    ["a", "b"].forEach(function (p) {
-      ["price", "amount", "unit"].forEach(function (f) {
+    CALC_SIDES.forEach(function (p) {
+      CALC_FIELDS.forEach(function (f) {
         var el = $("#" + p + "-" + f);
-        if (el) {
-          el.addEventListener("input", updateCalc);
-          el.addEventListener("change", updateCalc);
-        }
+        if (!el) return;
+        el.addEventListener("input", function () {
+          showCalcSource("");     // 직접 고치면 예시 출처 표시는 지웁니다
+          updateCalc();
+          saveCalc("");
+        });
+        el.addEventListener("change", function () {
+          updateCalc();
+          saveCalc("");
+        });
       });
       var priceEl = $("#" + p + "-price");
       if (priceEl) {
@@ -360,6 +470,7 @@
           var n = num(priceEl.value);
           priceEl.value = n ? nf.format(Math.round(n)) : "";
           updateCalc();
+          saveCalc("");
         });
       }
     });
@@ -372,6 +483,10 @@
     var clearBtn = $("#calc-clear");
     if (clearBtn) clearBtn.addEventListener("click", clearCalc);
 
+    if (restoreCalc()) {
+      var badge = $("#calc-restored");
+      if (badge) badge.hidden = false;
+    }
     updateCalc();
   }
 
@@ -599,6 +714,8 @@
 
   /* ---------------------------------------------------------------- 시작 */
   function boot() {
+    utm.capture();
+    initAnalytics();
     initTheme();
     initHeader();
     initFilters();

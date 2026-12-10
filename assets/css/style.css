@@ -579,6 +579,30 @@ button { cursor: pointer; }
   border-radius: var(--r-lg);
 }
 
+/* JavaScript를 끈 브라우저용 품목 요약(<noscript>) */
+.nojs {
+  min-width: 0;
+  margin: 0 0 22px;
+  padding: 20px 20px 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.nojs h3 { margin: 0 0 8px; font-size: 16px; }
+.nojs > p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-2); }
+.nojs .table-scroll {
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  min-width: 0; max-width: 100%; margin: 0 0 10px;
+}
+.nojs table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 13px; }
+.nojs th, .nojs td {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 8px; text-align: left; vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+.nojs th { font-size: 11.5px; color: var(--muted); letter-spacing: .04em; }
+.nojs .note { margin: 6px 0 12px; font-size: 12px; color: var(--muted); }
+
 /* ---------- 9. 계산기 ---------- */
 .calc {
   background: var(--surface);
@@ -604,6 +628,14 @@ button { cursor: pointer; }
   font-size: 12px; line-height: 1.6; color: var(--ink-2);
 }
 .calc-source[hidden] { display: none; }
+.calc-restored {
+  margin: 10px 24px 0;
+  padding: 8px 12px;
+  background: var(--accent-soft);
+  border-radius: var(--r-sm);
+  font-size: 12px; font-weight: 600; color: var(--ink-2);
+}
+.calc-restored[hidden] { display: none; }
 .example-clear {
   margin-left: auto;
   font: inherit; font-size: 12px; font-weight: 600;
