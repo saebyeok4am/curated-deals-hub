@@ -65,6 +65,28 @@
       "about": { "@type": "Thing", "name": "생활비 절감과 단가 비교" }
     },
     {
+      "@type": "WebApplication",
+      "@id": "https://saebyeok4am.github.io/curated-deals-hub/#calculator",
+      "name": "장보기 단가 계산기",
+      "url": "https://saebyeok4am.github.io/curated-deals-hub/#calc",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "단가·가격 비교 계산기",
+      "operatingSystem": "웹 브라우저 (모바일 · PC)",
+      "browserRequirements": "JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "두 상품의 가격과 용량을 넣으면 100g당·100mL당·개당·10m당 단가로 바꿔 더 싼 쪽을 알려 주는 무료 계산기입니다. g과 kg, mL와 L를 자동으로 맞추고, 입력값은 서버로 보내지 않고 브라우저에만 남깁니다.",
+      "featureList": [
+        "두 상품 단가 비교 (100g·100mL·개·롤·m 기준)",
+        "g·kg, mL·L 단위 자동 변환",
+        "차이 금액과 절약률(%) 표시",
+        "회원가입 없음 · 입력값은 브라우저(localStorage)에만 저장",
+        "무료"
+      ],
+      "isPartOf": { "@id": "https://saebyeok4am.github.io/curated-deals-hub/#website" }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://saebyeok4am.github.io/curated-deals-hub/#faq",
       "mainEntity": [
@@ -97,6 +119,21 @@
           "@type": "Question",
           "name": "휴대폰에서도 쓸 수 있나요?",
           "acceptedAnswer": { "@type": "Answer", "text": "네. 화면 폭 320px까지 확인했고, 계산기·체크리스트·필터 모두 휴대폰에서 같은 방식으로 동작합니다. 홈 화면에 추가하면 앱처럼 열립니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 두루마리 화장지 10m당 가격은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "한국소비자원이 2026년 10월 8일 발표한 「화장실용 화장지 품질비교」에서 화장지 11개 제품의 10m당 가격은 114.8원에서 226.0원까지였습니다. 가장 싼 코멧 코지파우더화장지 3팩이 114.8원, 가장 비싼 크리넥스 클린케어 2팩이 226.0원으로 1.9배 차이입니다(가격은 2026년 6월 공식 판매처 평균가 기준)." }
+        },
+        {
+          "@type": "Question",
+          "name": "화장지 30롤과 24롤 중 어느 쪽이 싼가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "롤 수만으로는 알 수 없습니다. 총 길이로 10m당을 계산해야 합니다. 30m×30롤(총 900m) 13,290원은 10m당 147.7원, 27m×24롤(총 648m) 28,500원은 10m당 439.8원으로 2.97배 차이입니다(2026년 9월 4일 판매처 집계). 두 기준이 엇갈리면 10m당을 기준으로 하고, 두께는 평량(3겹 기준 42g/㎡ 권장)으로 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "세탁세제 1회 비용은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "가격을 총 세탁 횟수로 나눕니다. 총 세탁 횟수는 용량을 1회 표준사용량으로 나눈 값입니다. 한국소비자원이 2025년 8월 액체형 세탁세제 8개를 시험한 결과, 드럼 3kg 빨래 1회 비용은 56원(액츠 퍼펙트 실내건조_비 3.0L, 8,350원·1회 20mL)에서 176원(스너글 블루스파클 2.7L, 23,700원·1회 20mL)까지 3.1배 차이였습니다. 100mL당 가격 순서와 1회 비용 순서는 다를 수 있습니다." }
         }
       ]
     }
@@ -182,6 +219,34 @@
         </div>
         <p class="preview-source">한국소비자원 「화장실용 화장지 품질비교」 2026-10-08 발표 · 시험 11개 제품, 가격은 2026년 6월 공식 판매처 평균가 기준</p>
       </aside>
+    </div>
+  </section>
+
+  <!-- ================= 한 줄 답 (검색·AI 요약용 정적 문장) ================= -->
+  <section class="section answers-sec" id="answers" aria-labelledby="answers-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Short answers</p>
+        <h2 id="answers-title">먼저 답부터</h2>
+        <p>가장 많이 물어보는 세 가지를 한 문단으로 적었습니다. 숫자에는 출처와 기준일을 붙였고, 더 자세한 계산은 아래 가이드에 있습니다.</p>
+      </div>
+      <div class="answers">
+        <article class="answer">
+          <h3>두루마리 휴지, 10m당 얼마면 싼가요?</h3>
+          <p>2026년 한국소비자원 화장지 시험 11개 제품의 <strong>10m당 가격은 114.8원에서 226.0원</strong>까지로 <strong>1.9배</strong> 차이였습니다(2026년 6월 공식 판매처 평균가). 실제 판매처 기준으로는 30m×30롤(총 900m) 13,290원이 <strong>10m당 147.7원</strong>입니다. 롤 수가 아니라 총 길이로 재야 합니다.</p>
+          <a class="answer-more" href="article-toilet-paper.html">화장지 10m당 계산법 →</a>
+        </article>
+        <article class="answer">
+          <h3>세탁세제 1회 비용은 어떻게 계산하나요?</h3>
+          <p><strong>가격 ÷ (용량 ÷ 1회 표준사용량)</strong>입니다. 한국소비자원이 2025년 8월 액체형 세탁세제 8개를 시험했을 때 드럼 3kg 빨래 1회 비용은 <strong>56원에서 176원</strong>까지 <strong>3.1배</strong> 차이였습니다. 100mL당 가격 순서와 1회 비용 순서는 다를 수 있습니다.</p>
+          <a class="answer-more" href="article-detergent-refill.html">세탁세제 1회 비용 계산법 →</a>
+        </article>
+        <article class="answer">
+          <h3>무료인가요? 입력한 값은 어디로 가나요?</h3>
+          <p>회원가입·로그인 없이 쓰는 무료 사이트입니다. 계산기와 체크리스트에 넣은 값은 서버로 보내지 않고 <strong>이용자 브라우저에만</strong> 저장되며, 사이트는 그 값을 전송하지 않습니다.</p>
+          <a class="answer-more" href="privacy.html">개인정보 처리방침 →</a>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -445,7 +510,44 @@
         <p class="kicker">FAQ</p>
         <h2 id="faq-title">자주 묻는 것</h2>
       </div>
-      <div class="faq" id="faq"></div>
+      <div class="faq" id="faq">
+        <details>
+          <summary>이 사이트는 어떤 곳인가요?</summary>
+          <div class="a">혼자 사는 집부터 여러 식구까지, 매달 반복해서 사는 물건을 '단가'로 비교하도록 만든 도구 사이트입니다. 품목별로 무엇을 확인해야 하는지 정리했고, 두 상품의 단가를 바로 계산하는 계산기와 고정비 점검표를 무료로 쓸 수 있습니다.</div>
+        </details>
+        <details>
+          <summary>가격이 표시되지 않는 이유는 무엇인가요?</summary>
+          <div class="a">온라인 가격은 하루에도 바뀌고, 오래된 가격을 그대로 두면 오히려 손해를 봅니다. 그래서 이 사이트는 가격을 박아 두지 않고, 각 품목의 '최저가 검색' 링크로 판매처에서 직접 확인하도록 했습니다. 비교는 계산기에 실제 가격을 넣어 단가로 하시면 됩니다.</div>
+        </details>
+        <details>
+          <summary>제휴 링크가 있나요?</summary>
+          <div class="a">있을 수 있습니다. 링크를 통해 구매가 이루어지면 사이트 운영자가 판매처에서 일정액의 수수료를 받지만, 구매자가 내는 금액은 같습니다. 제휴 링크가 붙은 상품에는 대가성 문구를 함께 표시합니다.</div>
+        </details>
+        <details>
+          <summary>입력한 금액이 어디로 가나요?</summary>
+          <div class="a">어디로도 가지 않습니다. 계산기와 체크리스트에 입력한 값은 서버가 아니라 이용자 브라우저(localStorage)에만 저장되고, 사이트는 그 값을 전송하지 않습니다. 브라우저 기록을 지우면 함께 사라집니다.</div>
+        </details>
+        <details>
+          <summary>단가는 어떻게 계산하나요?</summary>
+          <div class="a">가격을 용량으로 나누면 됩니다. 예를 들어 13,290원짜리 30m×30롤(총 900m)은 1롤당 443원, 1m당 15원이고, 27,800원짜리 18kg 모래는 100g당 154원입니다. 단위가 다르면(g과 kg, mL와 L) 먼저 같은 단위로 바꿔야 하며, 계산기가 이 변환을 자동으로 합니다.</div>
+        </details>
+        <details>
+          <summary>휴대폰에서도 쓸 수 있나요?</summary>
+          <div class="a">네. 화면 폭 320px까지 확인했고, 계산기·체크리스트·필터 모두 휴대폰에서 같은 방식으로 동작합니다. 홈 화면에 추가하면 앱처럼 열립니다.</div>
+        </details>
+        <details>
+          <summary>2026년 두루마리 화장지 10m당 가격은 얼마인가요?</summary>
+          <div class="a">한국소비자원이 2026년 10월 8일 발표한 「화장실용 화장지 품질비교」에서 화장지 11개 제품의 10m당 가격은 114.8원에서 226.0원까지였습니다. 가장 싼 코멧 코지파우더화장지 3팩이 114.8원, 가장 비싼 크리넥스 클린케어 2팩이 226.0원으로 1.9배 차이입니다(가격은 2026년 6월 공식 판매처 평균가 기준).</div>
+        </details>
+        <details>
+          <summary>화장지 30롤과 24롤 중 어느 쪽이 싼가요?</summary>
+          <div class="a">롤 수만으로는 알 수 없습니다. 총 길이로 10m당을 계산해야 합니다. 30m×30롤(총 900m) 13,290원은 10m당 147.7원, 27m×24롤(총 648m) 28,500원은 10m당 439.8원으로 2.97배 차이입니다(2026년 9월 4일 판매처 집계). 두 기준이 엇갈리면 10m당을 기준으로 하고, 두께는 평량(3겹 기준 42g/㎡ 권장)으로 확인하세요.</div>
+        </details>
+        <details>
+          <summary>세탁세제 1회 비용은 어떻게 계산하나요?</summary>
+          <div class="a">가격을 총 세탁 횟수로 나눕니다. 총 세탁 횟수는 용량을 1회 표준사용량으로 나눈 값입니다. 한국소비자원이 2025년 8월 액체형 세탁세제 8개를 시험한 결과, 드럼 3kg 빨래 1회 비용은 56원(액츠 퍼펙트 실내건조_비 3.0L, 8,350원·1회 20mL)에서 176원(스너글 블루스파클 2.7L, 23,700원·1회 20mL)까지 3.1배 차이였습니다. 100mL당 가격 순서와 1회 비용 순서는 다를 수 있습니다.</div>
+        </details>
+      </div>
 
       <div class="article-cta" style="margin-top:34px">
         <div>

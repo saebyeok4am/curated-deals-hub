@@ -646,6 +646,8 @@
   function initFaq() {
     var box = $("#faq");
     if (!box) return;
+    /* HTML에 이미 정적 Q&A를 적어 두었으면(검색·AI가 읽을 수 있게) 다시 그리지 않습니다. */
+    if (box.querySelector("details")) return;
     box.innerHTML = D.faq.map(function (f) {
       return "<details><summary>" + esc(f.q) + '</summary><div class="a">' + esc(f.a) + "</div></details>";
     }).join("");

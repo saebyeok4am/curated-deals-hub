@@ -1138,3 +1138,67 @@ select.input { appearance: none; background-image: none; padding-right: 10px; }
   body { background: #fff; color: #000; }
   .card, .panel, .calc { box-shadow: none; border-color: #ccc; }
 }
+
+/* ── 한 줄 답 (Short answers) : 검색·AI 요약용 정적 Q&A ───────────────── */
+.answers-sec { border-top: 1px solid var(--line); }
+.answers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.answer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 20px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: var(--shadow-sm);
+}
+.answer h3 {
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+.answer p {
+  font-size: 14px;
+  line-height: 1.68;
+  color: var(--ink-2);
+}
+.answer p strong { color: var(--ink); font-weight: 700; }
+.answer-more {
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand);
+  text-decoration: none;
+}
+.answer-more:hover { text-decoration: underline; }
+
+@media (max-width: 860px) {
+  .answers { grid-template-columns: 1fr; }
+}
+
+/* ── 글 안의 '짧은 답' (검색·AI가 읽는 정적 Q&A) ─────────────────────── */
+.quick-answers {
+  margin: 26px 0 30px;
+  padding: 20px 22px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand);
+  border-radius: var(--radius-lg, 16px);
+}
+.quick-answers h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+.quick-answers .qa-lead {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.quick-answers .faq { max-width: none; }
