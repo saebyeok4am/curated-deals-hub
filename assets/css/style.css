@@ -1151,9 +1151,9 @@ select.input { appearance: none; background-image: none; padding-right: 10px; }
   flex-direction: column;
   gap: 10px;
   padding: 20px 20px 18px;
-  background: var(--panel);
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg, 16px);
+  border-radius: var(--r-md);
   box-shadow: var(--shadow-sm);
 }
 .answer h3 {
@@ -1185,10 +1185,10 @@ select.input { appearance: none; background-image: none; padding-right: 10px; }
 .quick-answers {
   margin: 26px 0 30px;
   padding: 20px 22px 18px;
-  background: var(--panel);
+  background: var(--surface-2);
   border: 1px solid var(--line);
   border-left: 3px solid var(--brand);
-  border-radius: var(--radius-lg, 16px);
+  border-radius: var(--r-md);
 }
 .quick-answers h2 {
   margin: 0 0 6px;
