@@ -1202,3 +1202,159 @@ select.input { appearance: none; background-image: none; padding-right: 10px; }
   color: var(--muted);
 }
 .quick-answers .faq { max-width: none; }
+
+/* ── P1 (2026-12-13) 결론 3줄 · 다음 단계 · 공유 카드 ─────────────────── */
+.tldr {
+  position: relative;
+  margin: 24px 0 28px;
+  padding: 18px 20px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+}
+.tldr-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--brand);
+}
+.tldr-head .tldr-note {
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.tldr ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: tldr;
+}
+.tldr li {
+  position: relative;
+  counter-increment: tldr;
+  margin: 9px 0;
+  padding-left: 34px;
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--ink-2);
+  letter-spacing: -.01em;
+}
+.tldr li::before {
+  content: counter(tldr);
+  position: absolute;
+  left: 0;
+  top: .16em;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-family: var(--font-num);
+  font-size: 12.5px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+.tldr li strong { color: var(--ink); }
+.tldr li:last-child { margin-bottom: 0; }
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.share .btn { white-space: nowrap; }
+.share .btn[disabled] { opacity: .6; }
+.share .share-status {
+  flex: 1 1 100%;
+  min-height: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.share .share-status:empty { display: none; }
+
+.next-step {
+  margin: 34px 0 10px;
+  padding: 22px 22px 20px;
+  border: 1px solid color-mix(in srgb, var(--brand) 24%, transparent);
+  border-radius: var(--r-md);
+  background: linear-gradient(155deg, var(--brand-soft), var(--surface) 72%);
+}
+.next-step .kicker {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: var(--brand);
+}
+.next-step h2 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  line-height: 1.34;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+.next-step p { margin: 0 0 14px; font-size: 14.5px; color: var(--ink-2); }
+.next-step .btn { justify-content: center; }
+.next-step .next-alt { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.next-step .next-alt a { color: var(--brand); font-weight: 700; }
+
+/* 홈 상단 '오늘 바뀐 것' 한 줄 */
+.now-bar-wrap {
+  padding: 10px 0 0;
+  background: linear-gradient(180deg, var(--brand-soft), transparent);
+}
+.now-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, var(--line));
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-sm);
+  letter-spacing: -.01em;
+}
+.now-bar b { color: var(--brand); font-weight: 800; }
+.now-bar .now-dot {
+  width: 8px; height: 8px; flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+  margin: 0 2px 0 4px;
+}
+.now-bar .now-sep { color: var(--line-strong); }
+.now-bar a { margin-left: auto; color: var(--brand); font-weight: 800; text-decoration: none; white-space: nowrap; }
+.now-bar a:hover { text-decoration: underline; }
+
+@media (max-width: 560px) {
+  .tldr { padding: 16px 15px 14px; margin: 20px 0 24px; }
+  .tldr li { font-size: 14.5px; line-height: 1.6; padding-left: 30px; }
+  .tldr li::before { width: 21px; height: 21px; font-size: 12px; }
+  .next-step { padding: 18px 16px 16px; }
+  .next-step h2 { font-size: 19px; }
+  .now-bar { border-radius: var(--r-md); font-size: 12.5px; padding: 10px 12px; }
+  .now-bar a { margin-left: 0; }
+}
+
+/* 긴 제목이 모바일에서 화면을 밀지 않게 — 데스크톱은 한 줄 유지, 좁은 화면은 줄바꿈 허용 */
+.article h1 .nb { white-space: nowrap; }
+@media (max-width: 560px) { .article h1 .nb { white-space: normal; } }

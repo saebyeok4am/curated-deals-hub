@@ -172,6 +172,16 @@
 </header>
 
 <main id="main">
+
+  <div class="now-bar-wrap"><div class="wrap">
+    <p class="now-bar" role="note">
+      <span class="now-dot" aria-hidden="true"></span>
+      <b>오늘 바뀐 것</b>
+      <span class="now-sep" aria-hidden="true">·</span>
+      <span>12월 31일까지 <b id="dday-count">D-18</b> — 문화누리 잔액·건강검진·포인트 소멸 점검</span>
+      <a href="guide-yearend-money.html">10분 점검표</a>
+    </p>
+  </div></div>
   <!-- ================= 히어로 ================= -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
@@ -638,5 +648,15 @@
 <script src="assets/js/config.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js" defer></script>
+
+<script>
+(function(){try{
+  var el=document.getElementById("dday-count"); if(!el) return;
+  var n=new Date();
+  var t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  var d=Math.round((new Date(2026,11,31)-t)/86400000);
+  el.textContent = d>0 ? ("D-"+d) : (d===0 ? "D-DAY" : "종료");
+}catch(e){}})();
+</script>
 </body>
 </html>
