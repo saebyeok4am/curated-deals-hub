@@ -16,6 +16,13 @@
 
 ```
 index.html                    메인(히어로·품목 12개·계산기·체크리스트·고정비·가이드·FAQ)
+guide-sms-ledger.html         가이드 「결제 문자 그대로 버리지 마세요 — SMS 자동전달 → 큰 글씨 가계부 3단계」
+pickle-prompts-10.html        가이드 「피클·AI 비서에게 바로 던지는 생활비·혜택 복붙 프롬프트 10선」
+guide-heating-gas.html        가이드 「겨울 난방비 줄이는 순서」
+guide-free-december-week.html 가이드 「12월 셋째 주 무료 혜택」
+guide-yearend-money.html      가이드 「12월 31일에 사라지는 돈」
+guide-munhwanuri.html         가이드 「문화누리카드 12월 사용」
+guide-unit-price.html         가이드 「휴지·세탁세제 단가 비교」
 article-per-unit-price.html   글 ①「단가 계산법」
 article-toilet-paper.html     글 ②「화장지 30롤 vs 24롤」
 article-cat-litter.html       글 ③「고양이 모래 20kg vs 소포장」
@@ -27,6 +34,8 @@ assets/css/style.css          디자인 시스템
 assets/js/config.js           사이트 이름·주소·제휴 링크 설정
 assets/js/data.js             품목 12개·체크리스트·FAQ 내용
 assets/js/app.js              테마·필터·계산기·저장·렌더링
+assets/js/share-card.js       공유 카드(1080×1350 PNG) 생성
+assets/js/copy-button.js      한 번에 복사 버튼(data-copy-target / data-copy-text)
 assets/img/                   OG 커버, 앱 아이콘, favicon
 ```
 
