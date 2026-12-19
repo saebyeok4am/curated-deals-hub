@@ -35,7 +35,7 @@ assets/js/config.js           사이트 이름·주소·제휴 링크 설정
 assets/js/data.js             품목 12개·체크리스트·FAQ 내용
 assets/js/app.js              테마·필터·계산기·저장·렌더링
 assets/js/share-card.js       공유 카드(1080×1350 PNG) 생성
-assets/js/copy-button.js      한 번에 복사 버튼(data-copy-target / data-copy-text)
+assets/js/copy-button.js      한 번에 복사 버튼(data-copy-target / data-copy-text / data-copy-toast 토스트)
 assets/img/                   OG 커버, 앱 아이콘, favicon
 ```
 
@@ -59,6 +59,15 @@ Settings → Pages 에서 Source를 `Deploy from a branch` / `main` / `/ (root)`
 `assets/js/config.js`의 `AFFILIATE.enabled`를 `true`로 바꾸고 카드 id별 링크를 넣으면,
 링크가 있는 카드에만 "판매처에서 보기" 버튼이 생깁니다.
 경제적 대가를 받는 링크에는 공정위 심사지침상 대가성 표시가 필요하므로 `disclosure` 문구를 지우지 마세요.
+
+## 초대(추천) 링크 — `#free-ai`
+
+`index.html`·`guide-sms-ledger.html`·`pickle-prompts-10.html`의 ‘🎁 무료 AI 시작하기 (초대 혜택)’ 섹션에 운영자(새벽네시)의 초대 링크가 있습니다.
+
+- 피클(Pickle): `https://pickle.com/i/KXHDLV9Q2NNG` — 초대 링크로 친구가 가입을 마치면 둘 다 한도 초기화 티켓
+- 뮤즈(Muse): `https://muse.ai/join` · 초대 코드 `KM4B9Z` — 가입 후 48시간 안에 설정에서 입력, 둘 다 Muse 토큰 10억 개
+
+초대 링크도 공정위 표시광고 심사지침상 대가성 표시 대상이므로 `rel="sponsored"`, 카드의 ‘대가성 안내’, 하단 고지 문구를 지우지 마세요.
 
 ## 유입 경로(UTM)와 통계
 

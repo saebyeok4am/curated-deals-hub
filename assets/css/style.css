@@ -1433,3 +1433,204 @@ select.input { appearance: none; background-image: none; padding-right: 10px; }
   .prompt-card { padding: 15px 14px 12px; }
   .prompt-text { font-size: 14.5px; padding: 12px 13px; }
 }
+
+/* ---------- 18. 🎁 무료 AI 시작하기 · 초대 혜택 (2026-12-19) ---------- */
+.invite-block {
+  margin: 40px 0 8px;
+  padding-top: 30px;
+  border-top: 1px dashed var(--line);
+}
+.invite-head { max-width: 46em; margin-bottom: 22px; }
+.invite-block .invite-head .kicker { margin-bottom: 8px; }
+.invite-block .invite-head h2 {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  margin: 0 0 10px;
+  font-size: clamp(24px, 3.2vw, 34px);
+  letter-spacing: -.035em; line-height: 1.25;
+  color: var(--ink);
+}
+.invite-block .invite-head p {
+  margin: 0; font-size: 15px; line-height: 1.7; color: var(--muted);
+}
+.invite-block .invite-head p strong { color: var(--ink-2); }
+.invite-pill {
+  display: inline-flex; align-items: center;
+  padding: 4px 11px;
+  font-size: 12.5px; font-weight: 800; letter-spacing: -.01em;
+  color: var(--brand); background: var(--brand-soft);
+  border-radius: var(--r-pill); white-space: nowrap;
+}
+
+.invite-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+@media (max-width: 720px) {
+  .invite-grid { grid-template-columns: 1fr; }
+}
+
+.invite-card {
+  position: relative;
+  display: flex; flex-direction: column;
+  padding: 24px 22px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease);
+}
+.invite-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--brand-2), var(--brand));
+}
+.invite-card.invite-muse::before {
+  background: linear-gradient(90deg, var(--accent), var(--amber));
+}
+.invite-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--line-strong);
+}
+
+.invite-card-head {
+  display: flex; align-items: flex-start; gap: 12px;
+  margin-bottom: 12px;
+}
+.invite-mark {
+  flex: none; width: 44px; height: 44px; border-radius: 14px;
+  display: grid; place-items: center;
+  background: var(--brand-soft); color: var(--brand);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 24%, transparent);
+}
+.invite-mark svg { width: 24px; height: 24px; }
+.invite-mark-muse {
+  background: var(--accent-soft); color: var(--amber);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+[data-theme="dark"] .invite-mark-muse { color: var(--accent); }
+.invite-card-title { flex: 1; min-width: 0; }
+.invite-eyebrow {
+  margin: 0; font-size: 11.5px; font-weight: 800; letter-spacing: .05em;
+  color: var(--muted);
+}
+.invite-card h3 {
+  margin: 2px 0 0; font-size: 20px; line-height: 1.3; letter-spacing: -.03em;
+  color: var(--ink);
+}
+.invite-card h3 .invite-en {
+  margin-left: 2px; font-size: 13px; font-weight: 700;
+  letter-spacing: 0; color: var(--muted);
+}
+.invite-badge {
+  flex: none; align-self: flex-start;
+  display: inline-flex; align-items: center;
+  padding: 4px 10px; border-radius: var(--r-pill);
+  font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap;
+  color: var(--brand); background: var(--brand-soft);
+}
+.invite-muse .invite-badge { color: var(--amber); background: var(--accent-soft); }
+[data-theme="dark"] .invite-muse .invite-badge { color: var(--accent); }
+
+.invite-block .invite-give {
+  margin: 0 0 14px;
+  font-size: 14.5px; line-height: 1.65; color: var(--ink-2);
+}
+.invite-block .invite-give strong { color: var(--ink); }
+
+.invite-field {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+  margin-bottom: 8px; padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-sm);
+}
+.invite-field-key {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--line));
+  background: var(--accent-soft);
+}
+.invite-label {
+  flex: none; font-size: 11px; font-weight: 800; letter-spacing: .06em;
+  color: var(--muted);
+}
+.invite-field-key .invite-label { color: var(--amber); }
+[data-theme="dark"] .invite-field-key .invite-label { color: var(--accent); }
+.invite-code {
+  flex: 1 1 auto; min-width: 0;
+  font-family: var(--font-num);
+  font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--ink);
+  overflow-wrap: anywhere; word-break: break-all;
+  user-select: all; -webkit-user-select: all;
+}
+.invite-code-key {
+  font-size: 24px; font-weight: 800; letter-spacing: .16em;
+  color: var(--amber);
+  overflow-wrap: normal; word-break: normal;
+}
+[data-theme="dark"] .invite-code-key { color: var(--accent); }
+
+.invite-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: 4px 0 12px;
+}
+.invite-actions .btn { text-decoration: none; }
+/* 복사 결과는 토스트로 보여 주고, 인라인 문구는 화면 낭독기용으로만 남깁니다 */
+.invite-actions .prompt-status {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.invite-block .invite-tip {
+  margin: auto 0 0; padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 13px; line-height: 1.6; color: var(--muted);
+}
+.invite-block .invite-tip b { color: var(--ink-2); }
+.invite-block .invite-tip strong { color: var(--ink-2); }
+
+.invite-block .invite-disclosure {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin: 14px 0 0; padding: 12px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: 12.5px; line-height: 1.65; color: var(--muted);
+}
+.invite-block .invite-disclosure svg {
+  flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--brand);
+}
+.invite-block .invite-disclosure strong { color: var(--ink-2); }
+
+@media (max-width: 560px) {
+  .invite-block { margin-top: 32px; padding-top: 24px; }
+  .invite-card { padding: 20px 16px 15px; border-radius: var(--r-md); }
+  .invite-card-head { gap: 10px; }
+  .invite-mark { width: 40px; height: 40px; border-radius: 12px; }
+  .invite-mark svg { width: 22px; height: 22px; }
+  .invite-card h3 { font-size: 18.5px; }
+  .invite-code-key { font-size: 22px; }
+  .invite-actions .btn { flex: 1 1 auto; }
+  .invite-block .invite-head h2 { font-size: 23px; }
+}
+
+/* 복사 완료 토스트 */
+.copy-toast {
+  position: fixed;
+  left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 14px);
+  display: inline-flex; align-items: center; gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 11px 18px;
+  background: var(--ink); color: var(--paper);
+  border-radius: var(--r-pill);
+  font-size: 14px; font-weight: 700; letter-spacing: -.01em; line-height: 1.35;
+  box-shadow: var(--shadow-lg);
+  opacity: 0; pointer-events: none; z-index: 200;
+  transition: opacity .22s var(--ease), transform .22s var(--ease);
+}
+.copy-toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+.copy-toast svg { flex: none; width: 17px; height: 17px; color: #3ecf9c; }
+[data-theme="dark"] .copy-toast svg { color: #0e6f52; }
